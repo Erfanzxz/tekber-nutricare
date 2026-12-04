@@ -36,6 +36,10 @@ dependencies:
   cupertino_icons: ^1.0.8
   supabase_flutter: ^2.18.3
   flutter_dotenv: ^6.0.2
+  # Dibuat oleh M Erfan Zidni NRP 5026241177
+  # State management bersama (materi W4: Provider + ChangeNotifier).
+  provider: ^6.1.5
+  # -----------------------------------------------------------------------------
 
 dev_dependencies:
   flutter_test:
@@ -55,6 +59,23 @@ dev_dependencies:
 flutter:
   assets:
     - .env
+
+  # Dibuat oleh M Erfan Zidni NRP 5026241177
+  # Font desain NutriCare (Manrope, lisensi SIL OFL 1.1: assets/fonts/OFL.txt).
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/Manrope-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Manrope-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Manrope-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Manrope-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Manrope-ExtraBold.ttf
+          weight: 800
+  # -----------------------------------------------------------------------------
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
