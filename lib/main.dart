@@ -3,11 +3,30 @@ import 'package:flutter/material.dart';
 import 'app_shell.dart';
 import 'core/supabase_config.dart';
 import 'core/theme.dart';
+// Dibuat oleh M Erfan Zidni NRP 5026241177
+import 'package:provider/provider.dart';
+import 'core/app_config.dart';
+import 'core/app_routes.dart';
+import 'features/auth/providers/auth_provider.dart';
+import 'features/auth/screens/login_screen.dart';
+import 'features/auth/services/auth_service.dart';
+import 'features/auth/services/in_memory_auth_service.dart';
+// -----------------------------------------------------------------------------
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initSupabase();
-  runApp(const NutriCareApp());
+  // Dibuat oleh M Erfan Zidni NRP 5026241177
+  // Sumber auth mengikuti DATA_SOURCE, sama seperti repository fitur lain.
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => AuthProvider(
+        AppConfig.useSupabase ? AuthService() : InMemoryAuthService(),
+      ),
+      child: const NutriCareApp(),
+    ),
+  );
+  // ---------------------------------------------------------------------------
 }
 
 class NutriCareApp extends StatelessWidget {
@@ -19,7 +38,15 @@ class NutriCareApp extends StatelessWidget {
       title: 'NutriCare',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
-      home: const AppShell(),
+      // Dibuat oleh M Erfan Zidni NRP 5026241177
+      // Aplikasi mulai dari Login Akun (sampai Splash/Onboarding selesai).
+      home: const LoginScreen(),
+      routes: {
+        // Sementara langsung ke AppShell. Fabian: ganti dengan BiodataScreen.
+        AppRoutes.biodata: (_) => const AppShell(),
+      },
+      onUnknownRoute: AppRoutes.onUnknownRoute,
+      // -----------------------------------------------------------------------
     );
   }
 }

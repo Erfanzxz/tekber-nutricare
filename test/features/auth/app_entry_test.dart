@@ -1,0 +1,71 @@
+// Dibuat oleh M Erfan Zidni NRP 5026241177
+//
+// Tes sambungan auth ke aplikasi tim: Login -> Pilih Peran -> AppShell,
+// dan auth versi demo (mode memory).
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:nutricare/app_shell.dart';
+import 'package:nutricare/features/auth/providers/auth_provider.dart';
+import 'package:nutricare/features/auth/screens/login_screen.dart';
+import 'package:nutricare/features/auth/services/auth_service.dart';
+import 'package:nutricare/features/auth/services/in_memory_auth_service.dart';
+import 'package:nutricare/main.dart';
+import 'package:provider/provider.dart';
+
+import 'auth_test_helpers.dart';
+
+void main() {
+  testWidgets('aplikasi mulai di Login lalu masuk ke AppShell', (tester) async {
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      ChangeNotifierProvider(
+        create: (_) => AuthProvider(InMemoryAuthService()),
+        child: const NutriCareApp(),
+      ),
+    );
+    expect(find.text('Selamat datang kembali'), findsOneWidget);
+
+    // Akun demo Supabase lokal juga harus lolos validasi form.
+    await tester.enterText(find.byType(TextFormField).at(0), 'raka@demo.local');
+    await tester.enterText(find.byType(TextFormField).at(1), 'demo-nutricare-123');
+    await tapAndSettle(tester, find.widgetWithText(FilledButton, 'Masuk'));
+    await tapAndSettle(tester, find.widgetWithText(FilledButton, 'Masuk sebagai mahasiswa'));
+
+    expect(find.byType(AppShell), findsOneWidget);
+    expect(find.byType(NavigationBar), findsOneWidget);
+    // Layar auth sudah dibuang dari tumpukan.
+    expect(find.byType(LoginScreen, skipOffstage: false), findsNothing);
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator).first);
+    expect(navigator.canPop(), isFalse);
+  });
+
+  test('auth demo: daftar, kata sandi salah, dan reset dengan OTP demo', () async {
+    final auth = InMemoryAuthService();
+    const email = 'raka.21@student.its.ac.id';
+    Future<void> register() => auth.signUp(
+          namaLengkap: 'Raka',
+          email: email,
+          nrp: '5026241001',
+          password: 'Nutri2025',
+        );
+
+    await register();
+    await expectLater(register(), throwsA(isA<AuthFailure>()));
+    await expectLater(
+      auth.signIn(email: email, password: 'salah123'),
+      throwsA(isA<AuthFailure>()),
+    );
+    await expectLater(
+      auth.verifyResetCode(email: email, code: '000000'),
+      throwsA(isA<AuthFailure>()),
+    );
+
+    await auth.verifyResetCode(email: email, code: InMemoryAuthService.demoOtp);
+    await auth.updatePassword('Baru12345');
+    await auth.signIn(email: email, password: 'Baru12345');
+  });
+}
+// -----------------------------------------------------------------------------

@@ -19,15 +19,10 @@ Future<void> initSupabase() async {
 
   await Supabase.initialize(url: url, publishableKey: key);
 
-  // Belum ada layar auth: mode supabase login otomatis sebagai akun demo.
-  // Kredensial demo hanya dipakai bila URL menunjuk Supabase lokal.
-  if (AppConfig.isLocalSupabase(url) &&
-      Supabase.instance.client.auth.currentSession == null) {
-    await Supabase.instance.client.auth.signInWithPassword(
-      email: 'raka@demo.local',
-      password: 'demo-nutricare-123',
-    );
-  }
+  // Dibuat oleh M Erfan Zidni NRP 5026241177
+  // Login otomatis akun demo dihapus: pengguna masuk lewat layar Login Akun.
+  // Untuk Supabase lokal pakai akun demo di supabase/README.md.
+  // ---------------------------------------------------------------------------
 }
 
 SupabaseClient get supabase => Supabase.instance.client;
