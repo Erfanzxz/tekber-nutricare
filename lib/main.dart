@@ -3,14 +3,18 @@ import 'package:flutter/material.dart';
 import 'app_shell.dart';
 import 'core/supabase_config.dart';
 import 'core/theme.dart';
+
 // Dibuat oleh M Erfan Zidni NRP 5026241177
 import 'package:provider/provider.dart';
+
 import 'core/app_config.dart';
 import 'core/app_routes.dart';
 import 'features/auth/providers/auth_provider.dart';
 import 'features/auth/screens/login_screen.dart';
 import 'features/auth/services/auth_service.dart';
 import 'features/auth/services/in_memory_auth_service.dart';
+import 'features/expert/pages/expert_pages.dart';
+
 // -----------------------------------------------------------------------------
 
 Future<void> main() async {
@@ -40,10 +44,15 @@ class NutriCareApp extends StatelessWidget {
       theme: buildAppTheme(),
       // Dibuat oleh M Erfan Zidni NRP 5026241177
       // Aplikasi mulai dari Login Akun (sampai Splash/Onboarding selesai).
-      home: const LoginScreen(),
+      home:
+          const bool.fromEnvironment('EXPERT_PREVIEW') && !AppConfig.useSupabase
+          ? const ExpertPortal()
+          : const LoginScreen(),
       routes: {
         // Sementara langsung ke AppShell. Fabian: ganti dengan BiodataScreen.
         AppRoutes.biodata: (_) => const AppShell(),
+        AppRoutes.loginAhliGizi: (_) => const LoginScreen(expert: true),
+        '/ahli-gizi/pasien': (_) => const ExpertPortal(),
       },
       onUnknownRoute: AppRoutes.onUnknownRoute,
       // -----------------------------------------------------------------------
