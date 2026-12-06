@@ -16,14 +16,9 @@ import '../widgets/loading_button.dart';
 import 'forgot_password_screen.dart';
 import 'register_screen.dart';
 import 'role_selection_screen.dart';
-import '../../../core/app_config.dart';
-import '../../../core/supabase_config.dart';
-import '../../consultation/data/supabase_expert_repository.dart';
-import '../../consultation/pages/expert_portal_page.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key, this.expert = false});
-  final bool expert;
+  const LoginScreen({super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -46,40 +41,15 @@ class _LoginScreenState extends State<LoginScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     final error = await context.read<AuthProvider>().login(
-      email: _emailController.text,
-      password: _passwordController.text,
-    );
+          email: _emailController.text,
+          password: _passwordController.text,
+        );
     if (!mounted) return;
     if (error != null) {
       showAuthMessage(context, error);
       return;
     }
     _passwordController.clear();
-    if (widget.expert) {
-      try {
-        if (AppConfig.useSupabase) {
-          await SupabaseExpertRepository(supabase).requireExpert();
-        }
-        if (!mounted) return;
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute<void>(
-            settings: const RouteSettings(name: '/ahli-gizi/portal'),
-            builder: (_) => const ExpertPortal(),
-          ),
-        );
-      } catch (_) {
-        if (!mounted) return;
-        await context.read<AuthProvider>().logout();
-        if (mounted) {
-          showAuthMessage(
-            context,
-            'Akun ini belum terdaftar sebagai ahli gizi aktif.',
-          );
-        }
-      }
-      return;
-    }
     Navigator.push(
       context,
       MaterialPageRoute<void>(builder: (_) => const RoleSelectionScreen()),
@@ -90,21 +60,16 @@ class _LoginScreenState extends State<LoginScreen> {
     Navigator.push(
       context,
       MaterialPageRoute<void>(
-        builder: (_) =>
-            ForgotPasswordScreen(initialEmail: _emailController.text.trim()),
+        builder: (_) => ForgotPasswordScreen(initialEmail: _emailController.text.trim()),
       ),
     );
   }
 
   void _openRegister() {
-    Navigator.push(
-      context,
-      MaterialPageRoute<void>(builder: (_) => const RegisterScreen()),
-    );
+    Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const RegisterScreen()));
   }
 
-  void _openAhliGiziLogin() =>
-      Navigator.pushNamed(context, AppRoutes.loginAhliGizi);
+  void _openAhliGiziLogin() => Navigator.pushNamed(context, AppRoutes.loginAhliGizi);
 
   @override
   Widget build(BuildContext context) => AuthTheme(builder: _buildScreen);
@@ -115,26 +80,20 @@ class _LoginScreenState extends State<LoginScreen> {
     final isLoading = context.watch<AuthProvider>().isLoading;
 
     return Scaffold(
-      appBar: AppBar(title: Text(widget.expert ? 'Masuk Ahli Gizi' : 'Masuk')),
+      appBar: AppBar(title: const Text('Masuk')),
       body: Form(
         key: _formKey,
         child: AutofillGroup(
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
             children: [
-              if (!widget.expert)
-                const Align(
-                  alignment: Alignment.centerLeft,
-                  child: _StudentChip(),
-                ),
+              const Align(alignment: Alignment.centerLeft, child: _StudentChip()),
               const SizedBox(height: 8),
               Text('Selamat datang kembali', style: textTheme.headlineSmall),
               const SizedBox(height: 4),
               Text(
                 'Masuk dengan email myITS atau username untuk melanjutkan pemantauan gizimu.',
-                style: textTheme.bodyLarge?.copyWith(
-                  color: colors.onSurfaceVariant,
-                ),
+                style: textTheme.bodyLarge?.copyWith(color: colors.onSurfaceVariant),
               ),
               const SizedBox(height: 24),
               AuthCard(
@@ -178,48 +137,43 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 20),
                   const OrDivider(label: 'atau masuk lebih cepat'),
                   const SizedBox(height: 20),
-                  if (!widget.expert)
-                    _SsoButton(
-                      onPressed: () => showAuthMessage(
-                        context,
-                        'Masuk dengan myITS SSO belum tersedia. Gunakan email dan kata sandi.',
-                      ),
+                  _SsoButton(
+                    onPressed: () => showAuthMessage(
+                      context,
+                      'Masuk dengan myITS SSO belum tersedia. Gunakan email dan kata sandi.',
                     ),
+                  ),
                   const SizedBox(height: 16),
                   const TipsCard(),
                 ],
               ),
               const SizedBox(height: 8),
-              if (!widget.expert)
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Text(
-                      'Bukan mahasiswa?',
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colors.onSurfaceVariant,
-                      ),
+              Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    'Bukan mahasiswa?',
+                    style: textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                  ),
+                  TextButton(
+                    onPressed: _openAhliGiziLogin,
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(child: Text('Masuk sebagai Ahli Gizi')),
+                        SizedBox(width: 2),
+                        Icon(Icons.north_east, size: 14),
+                      ],
                     ),
-                    TextButton(
-                      onPressed: _openAhliGiziLogin,
-                      child: const Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Flexible(child: Text('Masuk sebagai Ahli Gizi')),
-                          SizedBox(width: 2),
-                          Icon(Icons.north_east, size: 14),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              if (!widget.expert)
-                TextLinkRow(
-                  text: 'Belum punya akun NutriCare?',
-                  linkLabel: 'Daftar akun baru',
-                  onTap: _openRegister,
-                ),
+                  ),
+                ],
+              ),
+              TextLinkRow(
+                text: 'Belum punya akun NutriCare?',
+                linkLabel: 'Daftar akun baru',
+                onTap: _openRegister,
+              ),
               const SizedBox(height: 16),
               const PrivacyNote(),
             ],
@@ -287,10 +241,7 @@ class _SsoButton extends StatelessWidget {
                 width: 24,
                 height: 24,
                 alignment: Alignment.center,
-                decoration: const BoxDecoration(
-                  color: NutriCareColors.info,
-                  shape: BoxShape.circle,
-                ),
+                decoration: const BoxDecoration(color: NutriCareColors.info, shape: BoxShape.circle),
                 child: Text(
                   'ITS',
                   style: textTheme.labelSmall?.copyWith(
