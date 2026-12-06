@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nutricare/features/expert/data/memory_expert_repository.dart';
-import 'package:nutricare/features/expert/models/expert_models.dart';
-import 'package:nutricare/features/expert/services/resume_pdf.dart';
+import 'package:nutricare/features/consultation/data/in_memory_expert_repository.dart';
+import 'package:nutricare/features/consultation/models/expert_models.dart';
+import 'package:nutricare/features/consultation/services/resume_pdf.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

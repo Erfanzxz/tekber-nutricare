@@ -6,7 +6,7 @@ import '../../../core/design_tokens.dart';
 import '../../auth/theme/auth_theme.dart';
 import '../data/expert_repository.dart';
 import '../models/expert_models.dart';
-import 'expert_ui.dart';
+import '../widgets/expert_ui.dart';
 import 'resume_editor_page.dart';
 
 class ConsultationRoomPage extends StatefulWidget {

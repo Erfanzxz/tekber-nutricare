@@ -6,8 +6,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-import 'package:nutricare/features/expert/data/memory_expert_repository.dart';
-import 'package:nutricare/features/expert/pages/expert_pages.dart';
+import 'package:nutricare/features/consultation/data/in_memory_expert_repository.dart';
+import 'package:nutricare/features/consultation/pages/expert_portal_page.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

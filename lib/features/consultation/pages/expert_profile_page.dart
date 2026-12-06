@@ -5,7 +5,7 @@ import '../../../core/design_tokens.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../auth/screens/login_screen.dart';
 import '../data/expert_repository.dart';
-import 'expert_ui.dart';
+import '../widgets/expert_ui.dart';
 
 class ExpertProfilePage extends StatelessWidget {
   const ExpertProfilePage({super.key, required this.repository});

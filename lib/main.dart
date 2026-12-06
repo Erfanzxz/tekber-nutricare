@@ -13,7 +13,7 @@ import 'features/auth/providers/auth_provider.dart';
 import 'features/auth/screens/login_screen.dart';
 import 'features/auth/services/auth_service.dart';
 import 'features/auth/services/in_memory_auth_service.dart';
-import 'features/expert/pages/expert_pages.dart';
+import 'features/consultation/pages/expert_portal_page.dart';
 
 // -----------------------------------------------------------------------------
 // Dibuat oleh Fauzan Azura NRP 5026241161

@@ -18,8 +18,8 @@ import 'register_screen.dart';
 import 'role_selection_screen.dart';
 import '../../../core/app_config.dart';
 import '../../../core/supabase_config.dart';
-import '../../expert/data/supabase_expert_repository.dart';
-import '../../expert/pages/expert_pages.dart';
+import '../../consultation/data/supabase_expert_repository.dart';
+import '../../consultation/pages/expert_portal_page.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key, this.expert = false});

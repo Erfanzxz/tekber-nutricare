@@ -4,7 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../core/design_tokens.dart';
 import '../../auth/theme/auth_theme.dart';
 import '../data/expert_repository.dart';
-import '../data/memory_expert_repository.dart';
+import '../data/in_memory_expert_repository.dart';
 import '../models/expert_models.dart';
 
 const forest = NutriCareColors.forest,

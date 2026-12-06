@@ -4,14 +4,14 @@ import '../../../core/app_config.dart';
 import '../../../core/supabase_config.dart';
 import '../../auth/theme/auth_theme.dart';
 import '../data/expert_repository.dart';
-import '../data/memory_expert_repository.dart';
+import '../data/in_memory_expert_repository.dart';
 import '../data/supabase_expert_repository.dart';
-import 'patient_directory.dart';
+import '../widgets/patient_directory.dart';
 import 'patient_detail_page.dart';
 import 'resume_view_page.dart';
 import 'expert_profile_page.dart';
 
-export 'expert_ui.dart' show ExpertScaffold;
+export '../widgets/expert_ui.dart' show ExpertScaffold;
 export 'patient_detail_page.dart';
 export 'resume_editor_page.dart';
 export 'resume_view_page.dart';

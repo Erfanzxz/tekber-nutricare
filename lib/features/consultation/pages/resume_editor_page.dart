@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/design_tokens.dart';
 import '../data/expert_repository.dart';
 import '../models/expert_models.dart';
-import 'expert_ui.dart';
+import '../widgets/expert_ui.dart';
 import 'resume_view_page.dart';
 
 class ResumeEditorPage extends StatefulWidget {

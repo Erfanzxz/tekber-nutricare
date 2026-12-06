@@ -4,6 +4,15 @@ Implementasi lokal mengikuti enam screen Redesign NutriCare: Daftar Pasien,
 Detail Pasien, Ruang Sesi Konsultasi, Tulis Resume, Lihat Resume, Profil.
 Tidak ada migrasi/reset atau perubahan data cloud yang dijalankan oleh pekerjaan ini.
 
+## Struktur fitur
+
+Kode halaman ahli gizi digabungkan ke `lib/features/consultation/`, mengikuti
+struktur fitur kelompok. Halaman berada di `pages/`, komponen tampilan khusus
+konsultasi di `widgets/`, repository di `data/`, model di `models/`, dan utilitas
+PDF di `services/`. Komponen `lib/shared/` tetap untuk penggunaan lintas fitur.
+Pintu masuk halaman ahli gizi adalah `pages/expert_portal_page.dart`.
+Pengujiannya berada di `test/features/consultation/`.
+
 ## Menjalankan
 
 Pratinjau langsung dengan data contoh terisolasi:
@@ -106,7 +115,7 @@ Referensi resmi: https://developers.zoom.us/docs/meeting-sdk/web/
 ## Pemeriksaan lokal
 
 ```powershell
-flutter test test/expert_repository_test.dart test/expert_pages_test.dart test/features/auth test/consultation_repository_test.dart
+flutter test test/features/consultation test/features/auth test/consultation_repository_test.dart
 ```
 
 48 pengujian terkait lulus setelah revisi Figma. Screenshot pemeriksaan dihasilkan

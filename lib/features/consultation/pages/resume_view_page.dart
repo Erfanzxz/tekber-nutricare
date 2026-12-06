@@ -6,7 +6,7 @@ import '../data/expert_repository.dart';
 import '../models/expert_models.dart';
 import '../services/resume_pdf.dart';
 import '../services/pdf_download.dart';
-import 'expert_ui.dart';
+import '../widgets/expert_ui.dart';
 
 class ResumeViewPage extends StatefulWidget {
   const ResumeViewPage({

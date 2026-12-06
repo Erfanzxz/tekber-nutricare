@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/design_tokens.dart';
 import '../data/expert_repository.dart';
 import '../models/expert_models.dart';
-import 'expert_ui.dart';
+import '../widgets/expert_ui.dart';
 import 'resume_editor_page.dart';
 import 'consultation_room_page.dart';
 
