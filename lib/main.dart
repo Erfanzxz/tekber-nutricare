@@ -16,6 +16,13 @@ import 'features/auth/services/in_memory_auth_service.dart';
 import 'features/expert/pages/expert_pages.dart';
 
 // -----------------------------------------------------------------------------
+// Dibuat oleh Fauzan Azura NRP 5026241161
+import 'features/splash/pages/splash_page.dart';
+// -----------------------------------------------------------------------------
+// Dibuat oleh Azizah Alhasna NRP 5026241186
+import 'features/notifikasi/pages/notifikasi_page.dart';
+import 'features/tracking/pages/calorie_scan_page.dart';
+// -----------------------------------------------------------------------------
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -44,15 +51,16 @@ class NutriCareApp extends StatelessWidget {
       theme: buildAppTheme(),
       // Dibuat oleh M Erfan Zidni NRP 5026241177
       // Aplikasi mulai dari Login Akun (sampai Splash/Onboarding selesai).
-      home:
-          const bool.fromEnvironment('EXPERT_PREVIEW') && !AppConfig.useSupabase
+      // Splash tetap menjadi alur normal; preview ahli gizi hanya untuk data lokal.
+      home: const bool.fromEnvironment('EXPERT_PREVIEW') && !AppConfig.useSupabase
           ? const ExpertPortal()
-          : const LoginScreen(),
+          : SplashPage(nextPage: (context) => const LoginScreen()),
       routes: {
-        // Sementara langsung ke AppShell. Fabian: ganti dengan BiodataScreen.
         AppRoutes.biodata: (_) => const AppShell(),
         AppRoutes.loginAhliGizi: (_) => const LoginScreen(expert: true),
         '/ahli-gizi/pasien': (_) => const ExpertPortal(),
+        AppRoutes.notifikasi: (_) => const NotifikasiPage(),
+        AppRoutes.calorieScan: (_) => const CalorieScanPage(),
       },
       onUnknownRoute: AppRoutes.onUnknownRoute,
       // -----------------------------------------------------------------------

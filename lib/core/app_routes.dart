@@ -14,6 +14,18 @@ abstract final class AppRoutes {
   /// Login Ahli Gizi (Ahli Gizi/03-masuk), PIC Fairuz.
   static const loginAhliGizi = '/ahli-gizi/masuk';
 
+  // Dibuat oleh Fauzan Azura NRP 5026241161
+  /// Notifikasi (11-notifikasi), PIC Hasna. Dipanggil dari header NutriSight.
+  static const notifikasi = '/notifikasi';
+
+  /// Profile Page (22-profile), PIC Fabian. Dipanggil dari avatar header.
+  static const profil = '/profil';
+  // ---------------------------------------------------------------------------
+  // Dibuat oleh Azizah Alhasna NRP 5026241186
+  /// Calorie Scan (14-calorie-scan), PIC Hasna. Dipanggil dari Nutri Track.
+  static const calorieScan = '/calorie-scan';
+  // ---------------------------------------------------------------------------
+
   static Route<void> onUnknownRoute(RouteSettings settings) {
     return MaterialPageRoute<void>(
       settings: settings,
