@@ -132,7 +132,8 @@ class FotoPlaceholder extends StatelessWidget {
   final double lebar;
   final Widget? overlay;
   final BorderRadius? borderRadius;
-  final String? aset; // foto; tanpa ini tampil gradasi + ikon
+  final String? aset; // foto lokal (cadangan)
+  final String? url; // foto dari Supabase Storage; diutamakan bila berupa http
 
   const FotoPlaceholder({
     super.key,
@@ -142,7 +143,23 @@ class FotoPlaceholder extends StatelessWidget {
     this.overlay,
     this.borderRadius,
     this.aset,
+    this.url,
   });
+
+  bool get _punyaUrl => url != null && url!.startsWith('http');
+
+  // Foto lokal bila ada; kalau tidak, ikon di atas gradasi.
+  Widget _fotoAset() {
+    final ikonDefault = Icon(ikon, size: 48, color: NutriCareColors.textOnBrand);
+    if (aset == null) return Center(child: ikonDefault);
+    return Image.asset(
+      aset!,
+      fit: BoxFit.cover,
+      // Potret tinggi: geser ke atas supaya wajah tidak terpotong.
+      alignment: const Alignment(0, -0.3),
+      errorBuilder: (_, _, _) => Center(child: ikonDefault),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -162,17 +179,15 @@ class FotoPlaceholder extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          if (aset == null)
-            Icon(ikon, size: 48, color: NutriCareColors.textOnBrand)
-          else
-            Image.asset(
-              aset!,
+          if (_punyaUrl)
+            Image.network(
+              url!,
               fit: BoxFit.cover,
-              // Potret tinggi: geser ke atas supaya wajah tidak terpotong.
               alignment: const Alignment(0, -0.3),
-              errorBuilder: (_, _, _) =>
-                  Icon(ikon, size: 48, color: NutriCareColors.textOnBrand),
-            ),
+              errorBuilder: (_, _, _) => _fotoAset(),
+            )
+          else
+            _fotoAset(),
           ?overlay,
         ],
       ),

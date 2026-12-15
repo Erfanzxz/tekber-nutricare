@@ -264,6 +264,7 @@ class _DokterPageState extends State<DokterPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   FotoPlaceholder(
+                    url: ahli.fotoUrl,
                     aset: fotoAhliGizi(ahli.namaLengkap),
                     ikon: Icons.medical_services_rounded,
                     lebar: 64,

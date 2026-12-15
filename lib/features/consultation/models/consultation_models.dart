@@ -9,6 +9,7 @@ class AhliGizi {
   final String id; // uuid
   final String nama; // "dr. Sari Wulandari"
   final String gelar; // "Sp.GK"
+  final String? fotoUrl; // profiles.foto_url (Supabase Storage)
   final String bidangUtama;
   final String instansi;
   final int pengalamanTahun;
@@ -20,6 +21,7 @@ class AhliGizi {
     required this.id,
     required this.nama,
     required this.gelar,
+    this.fotoUrl,
     this.bidangUtama = '',
     this.instansi = '',
     this.pengalamanTahun = 0,
@@ -41,6 +43,7 @@ class AhliGizi {
         (map['profiles'] as Map<String, dynamic>?)?['nama_lengkap'] as String? ??
         '',
     gelar: (map['gelar'] as String?) ?? '',
+    fotoUrl: (map['profiles'] as Map<String, dynamic>?)?['foto_url'] as String?,
     bidangUtama: (map['bidang_utama'] as String?) ?? '',
     instansi: (map['instansi'] as String?) ?? '',
     pengalamanTahun: ((map['pengalaman_tahun'] as num?) ?? 0).toInt(),

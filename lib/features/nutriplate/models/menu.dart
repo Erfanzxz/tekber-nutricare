@@ -94,6 +94,7 @@ class Menu {
   final double? seratG;
   final List<String> komposisi;
   final String sumberGizi;
+  final String? fotoUrl; // URL Supabase Storage (menus.foto_url)
   final List<MenuAlergen> alergen;
   final List<OpsiPesan> opsiPesan;
   final double ratingRataRata;
@@ -114,6 +115,7 @@ class Menu {
     this.seratG,
     this.komposisi = const [],
     this.sumberGizi = 'TKPI',
+    this.fotoUrl,
     this.alergen = const [],
     this.opsiPesan = const [],
     this.ratingRataRata = 0,
@@ -155,6 +157,7 @@ class Menu {
     seratG: seratG,
     komposisi: komposisi,
     sumberGizi: sumberGizi,
+    fotoUrl: fotoUrl,
     alergen: alergen,
     opsiPesan: opsiPesan,
     ratingRataRata: ratingRataRata ?? this.ratingRataRata,
@@ -190,6 +193,7 @@ class Menu {
           .where((b) => b.trim().isNotEmpty)
           .toList(),
       sumberGizi: (map['sumber_gizi'] as String?) ?? 'TKPI',
+      fotoUrl: map['foto_url'] as String?,
       alergen: (map['menu_alergen'] as List<dynamic>? ?? [])
           .map((a) => MenuAlergen.fromMap(a as Map<String, dynamic>))
           .toList(),

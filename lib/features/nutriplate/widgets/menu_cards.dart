@@ -34,6 +34,7 @@ class KartuRekomendasi extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               FotoPlaceholder(
+                url: menu.fotoUrl,
                 aset: fotoMenu(menu.nama),
                 tinggi: 180,
                 borderRadius: BorderRadius.circular(NutriCareRadius.input),
@@ -275,7 +276,8 @@ class KartuMenu extends StatelessWidget {
                     width: 96,
                     height: 96,
                     child: FotoPlaceholder(
-                      aset: fotoMenu(menu.nama),
+                      url: menu.fotoUrl,
+                aset: fotoMenu(menu.nama),
                       ikon: berisiko
                           ? Icons.no_food_rounded
                           : Icons.restaurant_rounded,

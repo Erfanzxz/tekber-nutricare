@@ -271,6 +271,7 @@ class _MenuDetailPageState extends State<MenuDetailPage> {
   Widget _buildHero() {
     final buka = _menu.stan.isBuka(DateTime.now());
     return FotoPlaceholder(
+      url: _menu.fotoUrl,
       aset: fotoMenu(_menu.nama),
       tinggi: 260,
       overlay: Container(

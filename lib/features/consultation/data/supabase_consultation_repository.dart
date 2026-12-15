@@ -24,14 +24,14 @@ class SupabaseConsultationRepository implements ConsultationRepository {
   // jadi embedding harus menyebut constraint-nya secara eksplisit (PGRST201).
   static const _jadwalEmbed = 'jadwal_ahli_gizi!reservasi_jadwal_id_fkey';
   static const _selectReservasi =
-      '*, $_jadwalEmbed(*, ahli_gizi(*, profiles(nama_lengkap), '
+      '*, $_jadwalEmbed(*, ahli_gizi(*, profiles(nama_lengkap, foto_url), '
       'keahlian_ahli_gizi(nama))), resume_konsultasi(*)';
 
   @override
   Future<List<AhliGizi>> ambilAhliGizi() async {
     final data = await _client
         .from('ahli_gizi')
-        .select('*, profiles(nama_lengkap), keahlian_ahli_gizi(nama)')
+        .select('*, profiles(nama_lengkap, foto_url), keahlian_ahli_gizi(nama)')
         .order('id');
     final daftar = data.map((row) => AhliGizi.fromMap(row)).toList();
 
@@ -49,6 +49,7 @@ class SupabaseConsultationRepository implements ConsultationRepository {
         id: daftar[i].id,
         nama: daftar[i].nama,
         gelar: daftar[i].gelar,
+        fotoUrl: daftar[i].fotoUrl,
         bidangUtama: daftar[i].bidangUtama,
         instansi: daftar[i].instansi,
         pengalamanTahun: daftar[i].pengalamanTahun,

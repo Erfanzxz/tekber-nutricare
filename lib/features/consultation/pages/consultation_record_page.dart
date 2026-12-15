@@ -491,6 +491,7 @@ class _KartuAktif extends StatelessWidget {
             Row(
               children: [
                 FotoPlaceholder(
+                  url: r.ahliGizi.fotoUrl,
                   aset: fotoAhliGizi(r.ahliGizi.namaLengkap),
                   ikon: Icons.medical_services_rounded,
                   lebar: 56,
@@ -684,6 +685,7 @@ class _KartuRiwayat extends StatelessWidget {
             Row(
               children: [
                 FotoPlaceholder(
+                  url: r.ahliGizi.fotoUrl,
                   aset: fotoAhliGizi(r.ahliGizi.namaLengkap),
                   ikon: Icons.medical_services_rounded,
                   lebar: 48,
