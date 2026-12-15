@@ -15,6 +15,7 @@ class AuthProvider extends ChangeNotifier {
 
   bool _isLoading = false;
   String? _resetEmail;
+  String? _pendingSignupEmail;
 
   /// True selama ada permintaan ke Supabase yang sedang berjalan.
   bool get isLoading => _isLoading;
@@ -22,26 +23,62 @@ class AuthProvider extends ChangeNotifier {
   /// Email yang sedang memakai alur Lupa Password -> Kode OTP -> Atur Ulang.
   String? get resetEmail => _resetEmail;
 
+  /// Email yang baru didaftarkan dan menunggu kode OTP verifikasi. Null jika
+  /// pendaftaran tidak membutuhkan verifikasi.
+  String? get pendingSignupEmail => _pendingSignupEmail;
+
   // Setiap aksi mengembalikan null jika berhasil, atau pesan error.
 
   Future<String?> login({required String email, required String password}) {
     return _run(() => _service.signIn(email: email.trim(), password: password));
   }
 
+  /// Setelah berhasil, [pendingSignupEmail] terisi jika pengguna harus
+  /// memasukkan kode OTP yang dikirim ke emailnya.
   Future<String?> register({
     required String namaLengkap,
     required String email,
     required String nrp,
     required String password,
-  }) {
-    return _run(
-      () => _service.signUp(
+  }) async {
+    final cleanEmail = email.trim();
+    var needsVerification = false;
+    final error = await _run(() async {
+      needsVerification = await _service.signUp(
         namaLengkap: namaLengkap.trim(),
-        email: email.trim(),
+        email: cleanEmail,
         nrp: nrp.trim(),
         password: password,
-      ),
+      );
+    });
+    if (error == null) {
+      _pendingSignupEmail = needsVerification ? cleanEmail : null;
+      notifyListeners();
+    }
+    return error;
+  }
+
+  Future<String?> verifySignupCode(String code) async {
+    final email = _pendingSignupEmail;
+    if (email == null) {
+      return 'Email belum diisi. Kembali ke halaman Daftar.';
+    }
+    final error = await _run(
+      () => _service.verifySignupCode(email: email, code: code),
     );
+    if (error == null) {
+      _pendingSignupEmail = null;
+      notifyListeners();
+    }
+    return error;
+  }
+
+  Future<String?> resendSignupCode() {
+    final email = _pendingSignupEmail;
+    if (email == null) {
+      return Future.value('Email belum diisi. Kembali ke halaman Daftar.');
+    }
+    return _run(() => _service.resendSignupCode(email));
   }
 
   Future<String?> sendResetCode(String email) async {

@@ -16,6 +16,9 @@ class FakeAuthService implements AuthService {
   final calls = <String>[];
   String? failWith;
 
+  /// Hasil signUp: true = Supabase mengirim kode OTP dan pengguna harus memasukkannya.
+  bool signUpNeedsVerification = true;
+
   @override
   SupabaseClient? get client => null;
 
@@ -30,13 +33,22 @@ class FakeAuthService implements AuthService {
       _record('signIn:$email');
 
   @override
-  Future<void> signUp({
+  Future<bool> signUp({
     required String namaLengkap,
     required String email,
     required String nrp,
     required String password,
-  }) =>
-      _record('signUp:$namaLengkap:$email:$nrp');
+  }) async {
+    await _record('signUp:$namaLengkap:$email:$nrp');
+    return signUpNeedsVerification;
+  }
+
+  @override
+  Future<void> verifySignupCode({required String email, required String code}) =>
+      _record('verifySignupCode:$email:$code');
+
+  @override
+  Future<void> resendSignupCode(String email) => _record('resendSignupCode:$email');
 
   @override
   Future<void> sendResetCode(String email) => _record('sendResetCode:$email');

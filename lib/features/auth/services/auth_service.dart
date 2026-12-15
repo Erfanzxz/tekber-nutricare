@@ -32,7 +32,11 @@ class AuthService {
   /// Buat Akun Baru (Create): membuat akun di Supabase Auth.
   /// Nama dan NRP dikirim sebagai data pendaftaran; trigger `handle_new_user`
   /// (ERD v1.0) memakainya untuk mengisi tabel `profiles` dan `mahasiswa`.
-  Future<void> signUp({
+  ///
+  /// Mengembalikan `true` jika Supabase mengirim kode OTP ke email dan pengguna
+  /// harus memasukkannya (lihat [verifySignupCode]); `false` jika "Confirm
+  /// email" mati sehingga akun langsung aktif.
+  Future<bool> signUp({
     required String namaLengkap,
     required String email,
     required String nrp,
@@ -59,11 +63,28 @@ class AuthService {
       );
     }
 
-    // Desain mengarahkan pengguna ke halaman Masuk setelah daftar, jadi sesi
-    // yang mungkin langsung terbentuk ditutup dulu.
-    if (response.session != null) {
-      await _guard(() => _auth.signOut());
-    }
+    // Tanpa sesi berarti Supabase menunggu verifikasi kode di email.
+    if (response.session == null) return true;
+
+    // "Confirm email" mati: akun langsung aktif. Desain mengarahkan pengguna ke
+    // halaman Masuk setelah daftar, jadi sesi yang terbentuk ditutup dulu.
+    await _guard(() => _auth.signOut());
+    return false;
+  }
+
+  /// Buat Akun Baru, verifikasi (Read, Delete): memeriksa kode OTP pendaftaran.
+  /// Kode yang berhasil dipakai langsung tidak berlaku lagi di Supabase.
+  /// Verifikasi membuka sesi, jadi ditutup agar pengguna masuk dari halaman Masuk.
+  Future<void> verifySignupCode({required String email, required String code}) async {
+    await _guard(
+      () => _auth.verifyOTP(email: email, token: code, type: OtpType.signup),
+    );
+    await _guard(() => _auth.signOut());
+  }
+
+  /// Buat Akun Baru, kirim ulang (Create): meminta kode pendaftaran baru.
+  Future<void> resendSignupCode(String email) {
+    return _guard(() => _auth.resend(type: OtpType.signup, email: email));
   }
 
   /// Lupa Password (Create, Read): meminta Supabase mengirim kode OTP ke email.

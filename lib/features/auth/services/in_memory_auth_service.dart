@@ -3,7 +3,7 @@
 // AuthService versi demo untuk DATA_SOURCE=memory (bawaan proyek), supaya alur
 // auth bisa dicoba tanpa Supabase. Data hanya disimpan selama aplikasi hidup.
 // - Login: email yang belum "didaftarkan" diterima dengan kata sandi apa pun.
-// - Lupa Password: kode OTP selalu [demoOtp].
+// - Lupa Password dan Buat Akun Baru: kode OTP selalu [demoOtp].
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'auth_service.dart';
@@ -26,7 +26,7 @@ class InMemoryAuthService implements AuthService {
   }
 
   @override
-  Future<void> signUp({
+  Future<bool> signUp({
     required String namaLengkap,
     required String email,
     required String nrp,
@@ -39,7 +39,19 @@ class InMemoryAuthService implements AuthService {
       );
     }
     _passwords[key] = password;
+    // Seperti Supabase dengan "Confirm email" aktif: pengguna harus memasukkan kode.
+    return true;
   }
+
+  @override
+  Future<void> verifySignupCode({required String email, required String code}) async {
+    if (code != demoOtp) {
+      throw const AuthFailure('Kode OTP salah. Mode demo memakai kode $demoOtp.');
+    }
+  }
+
+  @override
+  Future<void> resendSignupCode(String email) async {}
 
   @override
   Future<void> sendResetCode(String email) async {}

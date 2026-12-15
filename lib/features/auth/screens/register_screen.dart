@@ -1,7 +1,8 @@
 // Dibuat oleh M Erfan Zidni NRP 5026241177
 //
 // Buat Akun Baru (Mahasiswa) - desain 05-daftar-akun.html, CRUD: Create.
-// Mendaftarkan akun di Supabase Auth, lalu kembali ke halaman Masuk.
+// Mendaftarkan akun di Supabase Auth. Supabase lalu mengirim kode OTP ke email,
+// yang dimasukkan di layar Kode OTP (OtpScreen, tujuan signup) sebelum kembali ke Masuk.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -13,6 +14,7 @@ import '../widgets/auth_text_field.dart';
 import '../widgets/auth_widgets.dart';
 import '../widgets/brand_logo.dart';
 import '../widgets/loading_button.dart';
+import 'otp_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -54,14 +56,25 @@ class _RegisterScreenState extends State<RegisterScreen> {
       showAuthMessage(context, error);
       return;
     }
+
+    // Supabase mengirim kode OTP ke email: minta pengguna memasukkannya.
+    if (context.read<AuthProvider>().pendingSignupEmail != null) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => const OtpScreen(purpose: OtpPurpose.signup),
+        ),
+      );
+      return;
+    }
+
+    // Tanpa verifikasi (Confirm email mati): akun langsung aktif.
     final messenger = ScaffoldMessenger.of(context);
     Navigator.pop(context);
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        const SnackBar(
-          content: Text('Akun berhasil dibuat. Cek email ITS-mu untuk verifikasi, lalu masuk.'),
-        ),
+        const SnackBar(content: Text('Akun berhasil dibuat. Silakan masuk.')),
       );
   }
 
