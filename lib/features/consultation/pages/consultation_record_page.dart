@@ -1,3 +1,5 @@
+// Dibuat oleh Abdurahman Izzudin Al Faruq NRP 5026241093
+//
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 

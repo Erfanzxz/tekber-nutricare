@@ -1,3 +1,5 @@
+// Dibuat oleh Abdurahman Izzudin Al Faruq NRP 5026241093
+//
 // E2E data nyata terhadap Supabase LOKAL (skema 2.0).
 //
 // Default: SKIP, supaya `flutter test` biasa tetap hijau tanpa Docker.

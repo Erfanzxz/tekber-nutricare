@@ -1,3 +1,5 @@
+// Dibuat oleh Ida Bagus Satria Wiracita NRP 5026241144
+//
 import 'dart:js_interop';
 import 'dart:typed_data';
 

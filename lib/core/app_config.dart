@@ -1,3 +1,5 @@
+// Dibuat oleh M Erfan Zidni NRP 5026241177
+//
 // Konfigurasi sumber data & Supabase lewat --dart-define.
 // Define ini mengalahkan isi .env (lihat docs/TASKS/DB-LOCAL.md).
 abstract final class AppConfig {

@@ -1,5 +1,4 @@
 // Dibuat oleh M Erfan Zidni NRP 5026241177
-//
 // Nama route untuk layar milik anggota tim lain.
 // Layar autentikasi memanggil layar ini lewat Navigator.pushNamed, jadi tidak
 // perlu meng-import file teman. Pemilik layar cukup mendaftarkan route-nya di

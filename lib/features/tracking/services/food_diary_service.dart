@@ -1,3 +1,5 @@
+// Dibuat oleh Fauzan Azura NRP 5026241161
+//
 import '../../../core/supabase_config.dart';
 import '../models/food_diary_entry.dart';
 

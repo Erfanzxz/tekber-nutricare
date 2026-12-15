@@ -1,3 +1,5 @@
+// Dibuat oleh Abdurahman Izzudin Al Faruq NRP 5026241093
+//
 // Model NutriPlate mengikuti DBML: stan, menus, menu_alergen,
 // menu_opsi_pesan, menu_ratings (view ulasan_menu untuk nama pengulas).
 class Stan {
