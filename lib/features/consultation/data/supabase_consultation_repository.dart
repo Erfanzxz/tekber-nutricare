@@ -1,3 +1,5 @@
+// Dibuat oleh Abdurahman Izzudin Al Faruq NRP 5026241093
+//
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/demo_session.dart';

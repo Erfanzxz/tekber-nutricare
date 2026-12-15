@@ -1,3 +1,5 @@
+// Dibuat oleh M Erfan Zidni NRP 5026241177
+//
 // Sesi pengguna demo. Belum ada layar auth (PIC Erfan), jadi identitas
 // mahasiswa dipakai bersama oleh semua fitur lewat objek ini.
 //

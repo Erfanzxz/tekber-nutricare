@@ -1,3 +1,5 @@
+// Dibuat oleh Abdurahman Izzudin Al Faruq NRP 5026241093
+//
 import '../models/menu.dart';
 
 // Data contoh NutriPlate. Angka mengikuti spec layar 15/16 (backlog §5);

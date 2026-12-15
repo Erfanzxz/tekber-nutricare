@@ -1,3 +1,5 @@
+// Dibuat oleh M Erfan Zidni NRP 5026241177
+//
 // Foto contoh dari desain Figma NutriCare (gambar ilustrasi buatan AI).
 // Dicocokkan dari nama; yang tidak cocok tetap memakai placeholder.
 String? _cari(String nama, Map<String, String> daftar) {

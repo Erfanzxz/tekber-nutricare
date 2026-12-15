@@ -1,3 +1,5 @@
+// Dibuat oleh Abdurahman Izzudin Al Faruq NRP 5026241093
+//
 import '../../../core/format.dart';
 
 // Model konsultasi mengikuti DBML: ahli_gizi, keahlian_ahli_gizi,

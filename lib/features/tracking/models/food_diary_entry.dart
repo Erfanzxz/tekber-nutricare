@@ -1,3 +1,5 @@
+// Dibuat oleh Fauzan Azura NRP 5026241161
+//
 // Model 1 baris di tabel `food_diary` (lihat supabase/migrations).
 class FoodDiaryEntry {
   final int? id;

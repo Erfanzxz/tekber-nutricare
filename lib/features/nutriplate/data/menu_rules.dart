@@ -1,3 +1,5 @@
+// Dibuat oleh Abdurahman Izzudin Al Faruq NRP 5026241093
+//
 import '../models/menu.dart';
 
 // Aturan filter & rekomendasi NutriPlate (H-08/K1, K9, K10).

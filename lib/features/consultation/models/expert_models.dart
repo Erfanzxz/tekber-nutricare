@@ -1,3 +1,5 @@
+// Dibuat oleh Ida Bagus Satria Wiracita NRP 5026241144
+//
 typedef ExpertRow = Map<String, dynamic>;
 
 double number(Object? value) =>
