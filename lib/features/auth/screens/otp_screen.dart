@@ -3,6 +3,8 @@
 // Kode OTP (Mahasiswa) - desain 07-kode-otp.html, CRUD: Create, Read, Delete.
 // Memeriksa kode OTP dari email (Read). Kode yang sudah dipakai langsung tidak
 // berlaku lagi (Delete), dan kode baru bisa diminta ulang (Create).
+// Layar yang sama dipakai dua kali: setelah Lupa Password (atur ulang sandi) dan
+// setelah Buat Akun Baru (verifikasi email), dibedakan oleh [OtpPurpose].
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -20,11 +22,22 @@ import 'register_screen.dart';
 /// Jeda sebelum kode baru boleh diminta (batas bawaan Supabase: 60 detik).
 const resendCooldown = Duration(seconds: 60);
 
+/// Untuk apa kode OTP dimasukkan.
+enum OtpPurpose {
+  /// Setelah Lupa Password: kode benar membuka layar atur ulang kata sandi.
+  resetPassword,
+
+  /// Setelah Buat Akun Baru: kode benar memverifikasi email, lalu kembali ke Masuk.
+  signup,
+}
+
 class OtpScreen extends StatefulWidget {
-  const OtpScreen({super.key, this.expert = false});
+  const OtpScreen({super.key, this.expert = false, this.purpose = OtpPurpose.resetPassword});
 
   /// true = alur Ahli Gizi.
   final bool expert;
+
+  final OtpPurpose purpose;
 
   @override
   State<OtpScreen> createState() => _OtpScreenState();
@@ -66,10 +79,22 @@ class _OtpScreenState extends State<OtpScreen> {
     }
     setState(() => _error = null);
 
-    final error = await context.read<AuthProvider>().verifyResetCode(_codeController.text);
+    final auth = context.read<AuthProvider>();
+    final error = _isSignup
+        ? await auth.verifySignupCode(_codeController.text)
+        : await auth.verifyResetCode(_codeController.text);
     if (!mounted) return;
     if (error != null) {
       setState(() => _error = error);
+      return;
+    }
+    if (_isSignup) {
+      // Email sudah terverifikasi: kembali ke halaman Masuk (halaman pertama).
+      final messenger = ScaffoldMessenger.of(context);
+      Navigator.of(context).popUntil((route) => route.isFirst);
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(const SnackBar(content: Text('Email terverifikasi. Silakan masuk.')));
       return;
     }
     Navigator.pushReplacement(
@@ -81,7 +106,8 @@ class _OtpScreenState extends State<OtpScreen> {
   }
 
   Future<void> _resend() async {
-    final error = await context.read<AuthProvider>().resendResetCode();
+    final auth = context.read<AuthProvider>();
+    final error = _isSignup ? await auth.resendSignupCode() : await auth.resendResetCode();
     if (!mounted) return;
     if (error != null) {
       showAuthMessage(context, error);
@@ -92,6 +118,8 @@ class _OtpScreenState extends State<OtpScreen> {
     _startCooldown();
     showAuthMessage(context, 'Kode baru sudah dikirim ke emailmu.');
   }
+
+  bool get _isSignup => widget.purpose == OtpPurpose.signup;
 
   String get _countdownText {
     final minutes = _secondsLeft ~/ 60;
@@ -108,12 +136,15 @@ class _OtpScreenState extends State<OtpScreen> {
     final auth = context.watch<AuthProvider>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Lupa Password')),
+      appBar: AppBar(title: Text(_isSignup ? 'Verifikasi Email' : 'Lupa Password')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
           Text(
-            widget.expert
+            _isSignup
+                ? 'Akunmu sudah dibuat. Masukkan $otpLength digit kode OTP yang dikirim ke emailmu '
+                      'untuk memverifikasi akun.'
+                : widget.expert
                 ? 'Cek kotak masuk email profesionalmu, lalu masukkan $otpLength digit kode OTP untuk melanjutkan.'
                 : 'Cek kotak masuk emailmu, lalu masukkan $otpLength digit kode OTP untuk melanjutkan '
                       'pemantauan gizimu.',
@@ -128,7 +159,7 @@ class _OtpScreenState extends State<OtpScreen> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      auth.resetEmail ?? '',
+                      (_isSignup ? auth.pendingSignupEmail : auth.resetEmail) ?? '',
                       textAlign: TextAlign.end,
                       overflow: TextOverflow.ellipsis,
                       style: textTheme.bodySmall?.copyWith(
@@ -151,7 +182,7 @@ class _OtpScreenState extends State<OtpScreen> {
               ],
               const SizedBox(height: 16),
               LoadingButton(
-                label: 'Masukkan kode OTP',
+                label: _isSignup ? 'Verifikasi' : 'Masukkan kode OTP',
                 icon: Icons.arrow_forward,
                 isLoading: auth.isLoading,
                 onPressed: _submit,
@@ -170,7 +201,7 @@ class _OtpScreenState extends State<OtpScreen> {
             ],
           ),
           const SizedBox(height: 32),
-          if (!widget.expert)
+          if (!widget.expert && !_isSignup)
           TextLinkRow(
             text: 'Belum punya akun NutriCare?',
             linkLabel: 'Daftar akun baru',

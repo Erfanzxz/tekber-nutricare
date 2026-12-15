@@ -56,7 +56,7 @@ void main() {
     expect(auth.calls, isEmpty);
   });
 
-  testWidgets('pendaftaran berhasil kembali ke halaman sebelumnya', (tester) async {
+  testWidgets('pendaftaran berhasil membuka layar kode OTP verifikasi', (tester) async {
     await openRegister(tester);
 
     await fillValidForm(tester);
@@ -64,6 +64,19 @@ void main() {
     await tapAndSettle(tester, submitButton());
 
     expect(auth.calls, ['signUp:Raka Adiputra:raka.21@student.its.ac.id:5026241001']);
+    expect(find.text('Daftar akun mahasiswa'), findsNothing);
+    expect(find.text('Verifikasi Email'), findsOneWidget);
+    expect(find.text('raka.21@student.its.ac.id'), findsOneWidget);
+  });
+
+  testWidgets('tanpa verifikasi email kembali ke halaman sebelumnya', (tester) async {
+    await openRegister(tester);
+    auth.signUpNeedsVerification = false;
+
+    await fillValidForm(tester);
+    await tapAndSettle(tester, find.byType(Checkbox));
+    await tapAndSettle(tester, submitButton());
+
     expect(find.text('Daftar akun mahasiswa'), findsNothing);
     expect(find.text('buka layar'), findsOneWidget);
     expect(find.textContaining('Akun berhasil dibuat'), findsOneWidget);
